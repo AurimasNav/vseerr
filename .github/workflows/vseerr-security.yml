@@ -44,7 +44,7 @@ jobs:
   trivy-pr:
     name: Trivy (new vulnerabilities)
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: read
@@ -118,7 +118,7 @@ jobs:
   trivy-report:
     name: Trivy (full report)
     if: github.event_name != 'pull_request'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: read
@@ -176,7 +176,7 @@ jobs:
     # The image of a push to main is still being built when this workflow
     # starts, so the published image is scanned daily and on demand.
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
       contents: read
@@ -232,7 +232,7 @@ jobs:
   gitleaks:
     name: Gitleaks (secrets in new commits)
     if: github.event_name != 'schedule'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read

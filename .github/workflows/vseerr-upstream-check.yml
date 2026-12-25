@@ -22,7 +22,7 @@ concurrency:
 jobs:
   detect:
     name: Find new Seerr release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -72,7 +72,7 @@ jobs:
     name: Merge and test
     needs: detect
     if: needs.detect.outputs.needed == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 45
     permissions:
       contents: read
@@ -168,7 +168,7 @@ jobs:
     name: Open issue
     needs: [detect, check]
     if: always() && needs.detect.outputs.needed == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       issues: write
